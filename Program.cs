@@ -219,7 +219,7 @@ class Program
                 return;
             }
 
-            if (!decimal.TryParse(cenaField.Text.ToString(), NumberStyles.Any, CultureInfo.InvariantCulture, out decimal cena) || cena <= 0)
+            if (!decimal.TryParse(cenaField.Text.ToString().Replace(',', '.'), NumberStyles.Any, CultureInfo.InvariantCulture, out decimal cena) || cena <= 0)
             {
                 MessageBox.ErrorQuery("Błąd", "Podaj poprawną cenę!", "OK");
                 return;
